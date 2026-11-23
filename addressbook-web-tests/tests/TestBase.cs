@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace addressbook_web_tests.tests
 {
@@ -62,6 +63,13 @@ namespace addressbook_web_tests.tests
                 builder.Append(SafeChars[rnd.Next(SafeChars.Length)]);
             }
             return builder.ToString();
+        }
+
+        public static string FilePath(string fileName)
+        {
+            return Path.Combine(
+                Path.GetDirectoryName(typeof(TestBase).Assembly.Location),
+                fileName);
         }
     }
 }

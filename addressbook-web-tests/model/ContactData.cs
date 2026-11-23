@@ -12,6 +12,7 @@ namespace addressbook_web_tests.model
     {
         private string allPhones;
 
+        public ContactData() { }
         public ContactData(string firstname, string lastname)
         {
             Firstname = firstname;

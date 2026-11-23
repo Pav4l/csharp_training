@@ -8,6 +8,7 @@ namespace addressbook_web_tests.model
 {
     public class GroupData : IEquatable<GroupData>, IComparable<GroupData>
     {
+        public GroupData() { }
         public GroupData(string name)
         {
             Name = name;

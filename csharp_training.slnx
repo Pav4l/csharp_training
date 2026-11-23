@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="addressbook-test-data-generators/addressbook-test-data-generators.csproj" Id="f7c9801e-d17b-485d-a0ab-28bbb38b5349">
+    <BuildDependency Project="addressbook-web-tests/addressbook-web-tests.csproj" />
+  </Project>
   <Project Path="addressbook-web-tests/addressbook-web-tests.csproj" />
 </Solution>
