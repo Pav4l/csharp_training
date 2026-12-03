@@ -9,24 +9,24 @@ using System.Threading;
 namespace addressbook_web_tests.tests
 {
     [TestFixture]
-    public class GroupRemovalTests : AuthTestBase
+    public class GroupRemovalTests : GroupTestBase
     {
 
         [Test]
         public void GroupRemovalTest()
         {
             EnsureGroupExists();
-            
-            List<GroupData> oldGroups = app.Group.GetGroupList();
 
-            app.Group.Remove(0);
+            List<GroupData> oldGroups = GroupData.GetAll();
+            GroupData toBeRemoved = oldGroups[0];
+
+            app.Group.Remove(toBeRemoved);
             //app.Quit.Logout();
 
             Assert.AreEqual(oldGroups.Count - 1, app.Group.GetGroupCount());
 
-            List<GroupData> newGroups = app.Group.GetGroupList();
+            List<GroupData> newGroups = GroupData.GetAll();
 
-            GroupData toBeRemoved = oldGroups[0];
             oldGroups.RemoveAt(0);
             Assert.AreEqual(oldGroups, newGroups);
 

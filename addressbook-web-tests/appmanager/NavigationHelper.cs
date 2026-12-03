@@ -20,7 +20,7 @@ namespace addressbook_web_tests.appmanager
 
         public void GoToHomePage()
         {
-            if (driver.Url == baseURL + "/addressbook/")
+            if (driver.Url == baseURL + "/" || driver.Url == baseURL || driver.Url.Contains("index.php"))
             {
                 return;
             }
@@ -29,8 +29,7 @@ namespace addressbook_web_tests.appmanager
 
         public void GoToGroupsPage()
         {
-            if (driver.Url == baseURL + "/addressbook/group.php"
-                && IsElementPresent(By.Name("new")))
+            if (driver.Url.Contains("group.php") && IsElementPresent(By.Name("new")))
             {
                 return;
             }
@@ -38,6 +37,7 @@ namespace addressbook_web_tests.appmanager
         }
         public void GoToNewContactPage()
         {
+            manager.Navigator.GoToHomePage();
             driver.FindElement(By.LinkText("add new")).Click();
         }
     }

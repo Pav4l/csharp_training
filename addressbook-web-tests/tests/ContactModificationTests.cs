@@ -16,10 +16,10 @@ namespace addressbook_web_tests.tests
             EnsureContactExists();
             ContactData newData = new ContactData("Sidr", "Sidorov");
 
-            List<ContactData> oldContacts = app.Contact.GetContactList();
+            List<ContactData> oldContacts = ContactData.GetAll();
             ContactData oldData = oldContacts[0];
 
-            app.Contact.Modify(newData, 0);
+            app.Contact.Modify(oldData, newData);
             //app.Quit.Logout();
 
             Assert.AreEqual(oldContacts.Count, app.Contact.GetContactCount());

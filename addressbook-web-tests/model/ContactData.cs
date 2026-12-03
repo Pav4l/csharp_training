@@ -5,9 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using System.Text.RegularExpressions;
+using System.ComponentModel.DataAnnotations.Schema;
+using LinqToDB.Mapping;
 
 namespace addressbook_web_tests.model
 {
+    [LinqToDB.Mapping.Table(Name = "addressbook")]
     public class ContactData : IEquatable<ContactData>, IComparable<ContactData>
     {
         private string allPhones;
@@ -39,12 +42,18 @@ namespace addressbook_web_tests.model
             return string.Compare(Firstname, other.Firstname, StringComparison.Ordinal);
         }
 
-        public string Firstname { get; set; }        
+        [LinqToDB.Mapping.Column(Name = "id"), PrimaryKey]
+        public string Id { get; set; }
+        [LinqToDB.Mapping.Column(Name = "firstname")]
+        public string Firstname { get; set; }
+        [LinqToDB.Mapping.Column(Name = "lastname")]
         public string Lastname { get; set; }
         public string Address { get; set; }
         public string HomePhone { get; set; }
         public string MobilePhone { get; set; }
         public string WorkPhone { get; set; }
+        [LinqToDB.Mapping.Column(Name = "deprecated")]
+        public string Deprecated { get; set; }
         public string AllPhones {
             get {
                 if (allPhones != null)
@@ -72,6 +81,12 @@ namespace addressbook_web_tests.model
             return Regex.Replace(phone,"[ -()] ", "") + "\r\n";
         }
 
-        public string Id { get; set; }
+        public static List<ContactData> GetAll()
+        {
+            using (AddressBookDB db = new AddressBookDB())
+            {
+                return (from c in db.Contacts.Where(x => x.Deprecated == "0000-00-00 00:00:00" || x.Deprecated == null) select c).ToList();
+            }
+        }
     }
 }

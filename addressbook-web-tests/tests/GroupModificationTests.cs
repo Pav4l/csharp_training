@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace addressbook_web_tests.tests
 {
     [TestFixture]
-    public class GroupModificationTests : AuthTestBase
+    public class GroupModificationTests : GroupTestBase
     {
 
         [Test]
@@ -19,16 +19,20 @@ namespace addressbook_web_tests.tests
             newData.Header = "ttt";
             newData.Footer = "qqq";
 
-            List<GroupData> oldGroups = app.Group.GetGroupList();
+            List<GroupData> oldGroups = GroupData.GetAll();
             GroupData oldData = oldGroups[0];
 
-            app.Group.Modify(0, newData);
+            app.Group.Modify(oldData, newData);
             //app.Quit.Logout();
 
-            Assert.AreEqual(oldGroups.Count, app.Group.GetGroupCount());
+            List<GroupData> newGroups = GroupData.GetAll();
+            Assert.AreEqual(oldGroups.Count, newGroups.Count);
 
-            List<GroupData> newGroups = app.Group.GetGroupList();
-            oldGroups[0].Name = newData.Name;
+            GroupData toUpdate = oldGroups.Find(g => g.Id == oldData.Id);
+            toUpdate.Name = newData.Name;
+            toUpdate.Header = newData.Header;
+            toUpdate.Footer = newData.Footer;
+
             oldGroups.Sort();
             newGroups.Sort();
             Assert.AreEqual(oldGroups, newGroups);
@@ -38,6 +42,8 @@ namespace addressbook_web_tests.tests
                 if (group.Id == oldData.Id)
                 {
                     Assert.AreEqual(newData.Name, group.Name);
+                    Assert.AreEqual(newData.Header, group.Header);
+                    Assert.AreEqual(newData.Footer, group.Footer);
                 }
             }
         }
