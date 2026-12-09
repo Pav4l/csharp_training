@@ -12,6 +12,7 @@ namespace addressbook_tests_autoit
     {
         public static string WINTITLE = "Free Address Book";
         private GroupHelper groupHelper;
+        private ContactHelper contactHelper;
         private AutoItX3 aux;
         public ApplicationManager()
         {
@@ -22,6 +23,7 @@ namespace addressbook_tests_autoit
             aux.WinWaitActive(WINTITLE);
 
             groupHelper = new GroupHelper(this);
+            contactHelper = new ContactHelper(this);
         }
 
         public void Stop()
@@ -41,6 +43,11 @@ namespace addressbook_tests_autoit
                 return groupHelper;
             }
 
+        }
+
+        public ContactHelper Contacts
+        {
+            get { return contactHelper; }
         }
     }
 }
