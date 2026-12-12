@@ -42,8 +42,6 @@ namespace mantis_tests
         {
             driver.FindElement(By.CssSelector("button[type='submit']")).Click();
 
-            // Альтернативный вариант
-            //
             // Ждем, пока страница прогрузится после перехода по ссылке
             //WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
             // Находим кнопку по тегу button и её классу btn-success
