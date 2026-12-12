@@ -7,14 +7,15 @@ using NUnit.Framework;
 
 namespace addressbook_tests_autoit
 {
-    [SetUpFixture]
     public class TestBase
     {
         public ApplicationManager app;
+
         [OneTimeSetUp]
         public void initApplication()
         {
-            app = new ApplicationManager();
+            // Singleton, который создаст окно только 1 раз
+            app = ApplicationManager.GetInstance();
         }
 
         [OneTimeTearDown]
