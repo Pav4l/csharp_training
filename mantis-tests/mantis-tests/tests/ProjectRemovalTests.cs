@@ -9,25 +9,25 @@ namespace mantis_tests
     public class ProjectRemovalTests : TestBase
     {
         [Test]
-        public void TestProjectDeletion()
+        public void estProjectDeletion()
         {
-            // Авторизуемся под администратором
             app.Auth.Login(new AccountData() { Name = "administrator", Password = "root" });
 
             // Если проектов нет, создаем один
             if (!app.Project.IsAnyProjectPresent())
             {
-                ProjectData projectToDelete = new ProjectData()
-                {
-                    Name = "ProjectForDeletion_" + GenerateRandomString(10),
-                    Description = "To be deleted"
-                };
-                app.Project.Create(projectToDelete);
+                app.Project.Create(new ProjectData() { Name = "ProjectForDeletion_" + GenerateRandomString(5) });
             }
+
+            // Запоминаем имя проекта, который будем удалять (верхний в списке)
+            string projectNameToDelete = app.Project.GetFirstProjectName();
+            Assert.IsNotNull(projectNameToDelete, "Не удалось получить имя проекта для удаления");
 
             app.Project.DeleteFirstProject();
 
-            Assert.IsTrue(app.Driver.Url.Contains("manage_proj_page.php"));
+            // Проверяем, что проекта больше нет в таблице
+            Assert.IsFalse(app.Project.IsProjectPresent(projectNameToDelete),
+                $"Проект '{projectNameToDelete}' всё ещё отображается в списке после удаления!");
         }
     }
 }

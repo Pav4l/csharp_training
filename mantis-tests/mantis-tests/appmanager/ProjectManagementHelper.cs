@@ -53,5 +53,33 @@ namespace mantis_tests
             // Ждем страницу подтверждения и нажимаем "Delete Project"
             driver.FindElement(By.XPath("//input[@value='Delete Project']")).Click();
         }
+
+        public bool IsProjectPresent(string projectName)
+        {
+            manager.ManagementMenu.GoToManageProjectsPage();
+
+            // Ищем все ссылки на проекты
+            var projectLinks = driver.FindElements(By.CssSelector("a[href^='manage_proj_edit_page.php?project_id=']"));
+
+            foreach (var link in projectLinks)
+            {
+                if (link.Text.Trim() == projectName)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public string GetFirstProjectName()
+        {
+            manager.ManagementMenu.GoToManageProjectsPage();
+            var projectLinks = driver.FindElements(By.CssSelector("a[href^='manage_proj_edit_page.php?project_id=']"));
+            if (projectLinks.Count > 0)
+            {
+                return projectLinks[0].Text.Trim();
+            }
+            return null;
+        }
     }
 }
