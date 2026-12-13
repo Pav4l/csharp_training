@@ -33,7 +33,6 @@ namespace mantis_tests
             }
             catch (Exception) { }
 
-            // Ждем письмо
             string message = manager.Mail.GetLastMail(account);
 
             if (message == null)

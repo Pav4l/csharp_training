@@ -50,7 +50,7 @@ namespace mantis_tests
             // Нажимаем "Delete Project" на странице редактирования
             driver.FindElement(By.XPath("//button[@formaction='manage_proj_delete.php']")).Click();
 
-            // Ждем страницу подтверждения и нажимаем "Delete Project"
+            // Нажимаем "Delete Project" на странице подтверждения
             driver.FindElement(By.XPath("//input[@value='Delete Project']")).Click();
         }
 

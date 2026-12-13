@@ -22,7 +22,7 @@ namespace mantis_tests
         }
 
         [Test]
-        public void TestAccountRegistration()
+        public void AccountRegistrationTest()
         {
             string uniqueName = "testuser_" + GenerateRandomString(5);
 

@@ -23,6 +23,8 @@ namespace mantis_tests
         public ProjectManagementHelper Project { get; set; }
         public AdminHelper Admin { get; set; }
 
+        public APIHelper API { get; set; }
+
         private static ThreadLocal<ApplicationManager> app = new ThreadLocal<ApplicationManager>();
 
         private ApplicationManager()
@@ -39,6 +41,7 @@ namespace mantis_tests
             James = new JamesHelper(this);
             Mail = new MailHelper(this);
             Admin = new AdminHelper(this, baseURL);
+            API = new APIHelper(this);
 
             Auth = new LoginHelper(this);
             ManagementMenu = new ManagementMenuHelper(this);

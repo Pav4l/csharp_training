@@ -1,0 +1,44 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "http://localhost/mantisbt-2.26.1/api/soap/mantisconnect.php?wsdl"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, Mantis"
+    ],
+    "references": [
+      "Microsoft.ApplicationInsights, {Microsoft.ApplicationInsights, 2.22.0}",
+      "Microsoft.Testing.Extensions.MSBuild, {Microsoft.Testing.Platform.MSBuild, 1.5.3}",
+      "Microsoft.Testing.Extensions.Telemetry, {Microsoft.Testing.Extensions.Telemetry, 1.5.3}",
+      "Microsoft.Testing.Extensions.TrxReport.Abstractions, {Microsoft.Testing.Extensions.TrxReport.Abstractions, 1.5.3}",
+      "Microsoft.Testing.Extensions.VSTestBridge, {Microsoft.Testing.Extensions.VSTestBridge, 1.5.3}",
+      "Microsoft.Testing.Platform, {Microsoft.Testing.Platform, 1.5.3}",
+      "Microsoft.TestPlatform.CommunicationUtilities, {Microsoft.TestPlatform.TestHost, 17.14.0}",
+      "Microsoft.TestPlatform.CoreUtilities, {Microsoft.TestPlatform.ObjectModel, 17.14.0}",
+      "Microsoft.TestPlatform.CrossPlatEngine, {Microsoft.TestPlatform.TestHost, 17.14.0}",
+      "Microsoft.TestPlatform.PlatformAbstractions, {Microsoft.TestPlatform.ObjectModel, 17.14.0}",
+      "Microsoft.TestPlatform.Utilities, {Microsoft.TestPlatform.TestHost, 17.14.0}",
+      "Microsoft.VisualStudio.CodeCoverage.Shim, {Microsoft.CodeCoverage, 17.14.0}",
+      "Microsoft.VisualStudio.TestPlatform.Common, {Microsoft.TestPlatform.TestHost, 17.14.0}",
+      "Microsoft.VisualStudio.TestPlatform.ObjectModel, {Microsoft.TestPlatform.ObjectModel, 17.14.0}",
+      "Moq, {Moq, 4.2.1510.2205}",
+      "Newtonsoft.Json, {Newtonsoft.Json, 13.0.3}",
+      "nunit.framework, {NUnit, 3.14.0}",
+      "OpaqueMail.Net, {OpaqueMail, 1.6.6}",
+      "RazorHosting, {SimpleBrowser, 0.5.61}",
+      "SimpleBrowser, {SimpleBrowser, 0.5.61}",
+      "SimpleBrowser.WebDriver, {SimpleBrowser.WebDriver, 0.5.43}",
+      "System.Net.FtpClient, {System.Net.FtpClient, 1.0.5824.34026}",
+      "System.Security.Cryptography.Pkcs, {System.Security.Cryptography.Pkcs, 9.0.21}",
+      "testhost, {Microsoft.TestPlatform.TestHost, 17.14.0}",
+      "WebDriver, {Selenium.WebDriver, 3.141.0}",
+      "WebDriver.Support, {Selenium.Support, 3.141.0}"
+    ],
+    "targetFramework": "net10.0",
+    "typeReuseMode": "All"
+  }
+}
