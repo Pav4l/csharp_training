@@ -14,13 +14,14 @@ namespace mantis_tests
         protected IWebDriver driver;
         protected string baseURL;
 
-        public RegistrationHelper Registration { get; private set; }
-        public FtpHelper Ftp { get; private set; }
-        public JamesHelper James { get; private set; }
-        public MailHelper Mail { get; private set; }
-        public LoginHelper Auth { get; private set; }
-        public ManagementMenuHelper ManagementMenu { get; private set; }
-        public ProjectManagementHelper Project { get; private set; }
+        public RegistrationHelper Registration { get; set; }
+        public FtpHelper Ftp { get; set; }
+        public JamesHelper James { get; set; }
+        public MailHelper Mail { get; set; }
+        public LoginHelper Auth { get; set; }
+        public ManagementMenuHelper ManagementMenu { get; set; }
+        public ProjectManagementHelper Project { get; set; }
+        public AdminHelper Admin { get; set; }
 
         private static ThreadLocal<ApplicationManager> app = new ThreadLocal<ApplicationManager>();
 
@@ -31,12 +32,13 @@ namespace mantis_tests
             // Создаём сервис с явным указанием директории драйвера
             FirefoxDriverService service = FirefoxDriverService.CreateDefaultService(geckoDriverDirectory);
             driver = new FirefoxDriver(service);
-            baseURL = "http://localhost/addressbook";
+            baseURL = "http://localhost/mantisbt-2.26.1/";
 
             Registration = new RegistrationHelper(this);
             Ftp = new FtpHelper(this);
             James = new JamesHelper(this);
             Mail = new MailHelper(this);
+            Admin = new AdminHelper(this, baseURL);
 
             Auth = new LoginHelper(this);
             ManagementMenu = new ManagementMenuHelper(this);
@@ -62,7 +64,7 @@ namespace mantis_tests
             if (! app.IsValueCreated)
             {
                 ApplicationManager newInstance = new ApplicationManager();
-                newInstance.driver.Url = "http://localhost/mantisbt-2.26.1/login_page.php";
+                newInstance.driver.Url = newInstance.baseURL + "/login_page.php";
                 app.Value = newInstance;
             }
             return app.Value;

@@ -23,10 +23,24 @@ namespace mantis_tests
             SubmitPasswordForm();
         }
 
-        
         private string GetConfirmationUrl(AccountData account)
         {
-            String message = manager.Mail.GetLastMail(account);
+            // Обязательно нажимаем Proceed, чтобы завершить транзакцию в Mantis
+            try
+            {
+                WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(5));
+                wait.Until(d => d.FindElement(By.LinkText("Proceed"))).Click();
+            }
+            catch (Exception) { }
+
+            // Ждем письмо
+            string message = manager.Mail.GetLastMail(account);
+
+            if (message == null)
+            {
+                throw new Exception("Письмо не пришло! Проверьте логи James и config_inc.php.");
+            }
+
             Match match = Regex.Match(message, @"http://\S*");
             return match.Value;
         }
